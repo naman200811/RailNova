@@ -1,9 +1,9 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/trainradar-dark.svg">
-    <img src="docs/brand/trainradar-light.svg" alt="TrainRadar" width="310">
-  </picture>
-</h1>
+<h1 align="center">RailNova</h1>
+
+
+
+
+
 
 <p align="center"><strong>RailNova — Which train just went past?</strong><br>
 Find it on a map of India, follow its route, or take a window seat in 3D.</p>
