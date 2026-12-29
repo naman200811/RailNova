@@ -1,13 +1,13 @@
 {
-  "name": "trainradar",
+  "name": "railnova",
   "description": "Explore Indian Railways on an interactive map and ride the routes in 3D.",
-  "homepage": "https://trainradar.co.in",
+  "homepage": "https://rail-nova.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CodeSarthak/trainradar.git"
+    "url": "git+https://github.com/naman200811/RailNova.git"
   },
-  "bugs": "https://github.com/CodeSarthak/trainradar/issues",
-  "author": "Sarthak Aggarwal (https://x.com/_sarthak4)",
+  "bugs": "https://github.com/naman200811/RailNova/issues",
+  "author": "Naman Gupta (https://github.com/naman200811)",
   "license": "MIT",
   "private": true,
   "version": "0.1.0",

@@ -44,8 +44,8 @@ export function Titlebar() {
       <span className="spacer" />
       <button
         className="icon subtle"
-        title="Share TrainRadar"
-        aria-label="Share TrainRadar"
+        title="Share RailNova"
+        aria-label="Share RailNova"
         onClick={() => a.show('invite')}
       >
         <Share size={18} />
@@ -53,8 +53,8 @@ export function Titlebar() {
       <button
         className="icon subtle"
         onClick={() => a.show('about')}
-        aria-label="About TrainRadar"
-        title="About TrainRadar"
+        aria-label="About RailNova"
+        title="About RailNova"
       >
         <Info size={19} />
       </button>

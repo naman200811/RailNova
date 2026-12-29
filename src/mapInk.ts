@@ -173,10 +173,10 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       : undefined
   const c = resize(canvas, w, h),
     hits: Hit[] = []
-  const halo = dark ? '#080c18f0' : '#fffffff2',
-    accent = dark ? '#22d3ee' : '#2563eb',
-    ink = dark ? '#e2e8f0' : '#1e293b',
-    base = dark ? '#0f172a' : '#ffffff'
+  const halo = dark ? '#080a0ef2' : '#f7f4ecf5',
+    accent = dark ? '#f5c451' : '#a61c3c',
+    ink = dark ? '#e7e2d7' : '#2a241f',
+    base = dark ? '#11141a' : '#fbf9f4'
   const rects: number[][] = []
   function room(x: number, y: number, width: number, height: number, force = false) {
     const x1 = x - width / 2,
@@ -220,14 +220,14 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       }
     }
     c.lineWidth = 13
-    c.strokeStyle = dark ? 'rgba(34, 211, 238, 0.22)' : 'rgba(37, 99, 235, 0.18)'
+    c.strokeStyle = dark ? 'rgba(245, 196, 81, 0.22)' : 'rgba(166, 28, 60, 0.18)'
     c.stroke(matched)
     c.lineWidth = 8
-    c.strokeStyle = dark ? '#080c18' : '#ffffff'
+    c.strokeStyle = dark ? '#080a0e' : '#fbf9f4'
     c.stroke(matched)
     c.stroke(gaps)
     c.lineWidth = 4.6
-    c.strokeStyle = dark ? '#22d3ee' : '#2563eb'
+    c.strokeStyle = dark ? '#f5c451' : '#a61c3c'
     c.stroke(matched)
     c.setLineDash([3, 6])
     c.stroke(gaps)
@@ -590,8 +590,16 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
   if (sel && focus && onScreen(focus.x, focus.y, 65)) {
     const { x, y } = focus
     if (!three) {
-      disk(c, x, y, 39, dark ? 'rgba(34, 211, 238, 0.18)' : 'rgba(37, 99, 235, 0.16)')
-      disk(c, x, y, 31, dark ? 'rgba(251, 146, 60, 0.22)' : 'rgba(249, 115, 22, 0.16)')
+      disk(c, x, y, 39, dark ? 'rgba(245, 196, 81, 0.18)' : 'rgba(166, 28, 60, 0.14)')
+      disk(c, x, y, 31, dark ? 'rgba(255, 92, 77, 0.22)' : 'rgba(201, 162, 75, 0.2)')
+      c.save()
+      c.beginPath()
+      c.setLineDash([5, 5])
+      c.arc(x, y, 47, 0, Math.PI * 2)
+      c.strokeStyle = dark ? 'rgba(245, 196, 81, 0.55)' : 'rgba(166, 28, 60, 0.45)'
+      c.lineWidth = 1.5
+      c.stroke()
+      c.restore()
       disk(c, x, y, 26, base, accent, 3)
       c.drawImage(trainMarker(sel.train.group, sel.bearing - north), x - 36, y - 36, 72, 72)
       const text =
@@ -599,11 +607,11 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       c.font = font(710, 11)
       const wid = c.measureText(text).width + 19,
         ty = y > 130 ? y - 47 : y + 47
-      c.fillStyle = dark ? '#0ea5e9' : '#0b1120'
+      c.fillStyle = dark ? '#f5c451' : '#171412'
       c.beginPath()
-      c.roundRect(x - wid / 2, ty - 11, wid, 23, 9)
+      c.roundRect(x - wid / 2, ty - 11, wid, 23, 999)
       c.fill()
-      c.fillStyle = '#fff'
+      c.fillStyle = dark ? '#0b0d12' : '#f4efe6'
       c.fillText(text, x, ty + 0.4)
       hits.push({ x, y: ty, width: wid, r: 12, train: sel })
     }

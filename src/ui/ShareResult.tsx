@@ -12,7 +12,7 @@ export function ShareResult({ day, score, hints }: Result) {
   const [failed, setFailed] = useState(false)
   const [card, setCard] = useState<{ url: string; file: File }>()
   const url = puzzleLink(day)
-  const title = 'Mystery station · TrainRadar'
+  const title = 'Mystery station · RailNova'
   const text =
     '🚆 ' +
     title +
@@ -35,7 +35,7 @@ export function ShareResult({ day, score, hints }: Result) {
       )
       .then((blob) => {
         if (!active) return
-        const file = new File([blob], 'TrainRadar-mystery-' + dayString(day) + '.png', {
+        const file = new File([blob], 'RailNova-mystery-' + dayString(day) + '.png', {
           type: 'image/png',
         })
         src = URL.createObjectURL(file)
@@ -90,7 +90,7 @@ export function ShareResult({ day, score, hints }: Result) {
               <a href={card.url} download={card.file.name} aria-label="Download result preview">
                 <img
                   src={card.url}
-                  alt={'TrainRadar result · ' + score + ' · ' + hintLabel(hints)}
+                  alt={'RailNova result · ' + score + ' · ' + hintLabel(hints)}
                 />
               </a>
             ) : (

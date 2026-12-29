@@ -53,7 +53,7 @@ export async function postcard(
 ) {
   const [hero, mark] = await Promise.all([
     cover(dark, poster),
-    image('/brand/trainradar-dark.svg'),
+    image('/radar.svg'),
     document.fonts.load('750 44px "Inter Variable"'),
     document.fonts.load('800 64px "Manrope Variable"'),
   ])
@@ -61,11 +61,11 @@ export async function postcard(
   const w = (canvas.width = 1080),
     h = (canvas.height = 1080)
   const c = canvas.getContext('2d')!
-  const ink = '#0a2648',
-    secondary = '#486584',
-    blue = '#095ccf',
+  const ink = '#171412',
+    secondary = '#5f564d',
+    blue = '#a61c3c',
     paper = '#fffcf5',
-    orange = '#ff671d'
+    orange = '#f5c451'
   function rect(x: number, y: number, width: number, height: number, fill: string, radius = 0) {
     c.beginPath()
     if (radius) c.roundRect(x, y, width, height, radius)
@@ -120,7 +120,8 @@ export async function postcard(
   c.fillStyle = dim
   c.fillRect(0, 0, w, head)
   rect(0, head, w, h - head, paper)
-  c.drawImage(mark, 54, 323, 364, 73)
+  c.drawImage(mark, 54, 324, 68, 64)
+  text('RailNova', 138, 358, 400, 56, 800, '#f3efe6', 'left', true)
   text(
     passport
       ? 'RAIL PASSPORT'
@@ -276,7 +277,7 @@ export async function postcard(
             ? duration(t.stops.at(-1)![1] - t.stops[0][2]) + '  ·  Scheduled times in IST'
             : 'Scan to explore the map'
   text(label, 56, 933, 754, 36, 665)
-  text('trainradar.co.in', 56, 1006, 744, 46, 790, blue, 'left', true)
+  text('rail-nova.vercel.app', 56, 1006, 744, 46, 790, blue, 'left', true)
   const qr = qrcode(0, 'M')
   qr.addData(href)
   qr.make()
@@ -296,7 +297,7 @@ export async function postcard(
 // and personal information. No upload and no device screenshot permission.
 export async function ridePrint({ train: t, scene }: CardInfo, shot: HTMLCanvasElement) {
   const [logo] = await Promise.all([
-    image('/brand/trainradar-dark.svg'),
+    image('/radar.svg'),
     document.fonts.load('750 44px "Inter Variable"'),
     document.fonts.load('800 64px "Manrope Variable"'),
   ])
@@ -316,8 +317,8 @@ export async function ridePrint({ train: t, scene }: CardInfo, shot: HTMLCanvasE
   wash.addColorStop(1, 'rgba(2,14,35,.98)')
   ctx.fillStyle = wash
   ctx.fillRect(0, 0, w, h)
-  const width = portrait ? 326 : 380
-  ctx.drawImage(logo, edge - 6, edge * 0.8, width, (width * 70) / 348)
+  const iconSize = portrait ? 56 : 64
+  ctx.drawImage(logo, edge, edge * 0.78, iconSize, (iconSize * 31) / 33)
   function line(
     text: string,
     x: number,
@@ -340,6 +341,7 @@ export async function ridePrint({ train: t, scene }: CardInfo, shot: HTMLCanvasE
     if (actual > max) ctx.font = font(Math.max(22, Math.floor((size * max) / actual)))
     ctx.fillText(text, x, y, max)
   }
+  line('RailNova', edge + iconSize + 16, edge * 0.78 + iconSize * 0.48, 360, portrait ? 40 : 46, 800, true, '#f3efe6')
   const title = scene?.title ?? t.name
   const detail = scene?.place ?? shortName(t.stops[0][0]) + '  →  ' + shortName(t.stops.at(-1)![0])
   const caption = h - (portrait ? 248 : 242)
@@ -363,7 +365,7 @@ export async function ridePrint({ train: t, scene }: CardInfo, shot: HTMLCanvasE
       'right',
     )
   }
-  line('trainradar.co.in', edge, h - 55, 380, portrait ? 29 : 32, 700)
+  line('rail-nova.vercel.app', edge, h - 55, 420, portrait ? 29 : 32, 700)
   line(
     '3D view   ·   © OpenStreetMap contributors   ·   OpenFreeMap   ·   Mapzen',
     w - edge,

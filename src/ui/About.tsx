@@ -51,13 +51,13 @@ export function About() {
         <div>
           <Wordmark />
           <span>
-            Created by <Link to="https://x.com/_sarthak4">Sarthak Aggarwal</Link>
+            Created by <Link to="https://github.com/naman200811">Naman Gupta</Link>
           </span>
         </div>
         <button
           className="icon subtle"
-          aria-label="Share TrainRadar"
-          title="Share TrainRadar"
+          aria-label="Share RailNova"
+          title="Share RailNova"
           onClick={() => a.show('invite')}
         >
           <Share size={18} />
@@ -139,7 +139,7 @@ export function About() {
         browser. Your annual ticket shows totals. You can choose to include the station codes for
         your longest ride. A shared puzzle ticket includes the date, result and number of hints.
         Nearby matching runs on your device. Map providers receive tile requests for the area you
-        view. On trainradar.co.in, Cloudflare Web Analytics measures visits and page performance.
+        view. On rail-nova.vercel.app, Cloudflare Web Analytics measures visits and page performance.
         Checks send the selected train, date or station codes to the report provider.
       </p>
       {!a.small && (

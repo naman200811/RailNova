@@ -7,7 +7,7 @@ import { Period } from './Passport'
 import { useApp } from './controller'
 
 type Figures = NonNullable<CardInfo['passport']>
-const href = 'https://trainradar.co.in/?passport=1'
+const href = 'https://rail-nova.vercel.app/?passport=1'
 
 function TicketImage({ passport, dark }: { passport: Figures; dark: boolean }) {
   const [card, setCard] = useState<{ file: File; url: string }>()
@@ -20,7 +20,7 @@ function TicketImage({ passport, dark }: { passport: Figures; dark: boolean }) {
       .then(({ postcard }) => postcard({ href, day: 0, dark, passport }, null))
       .then((blob) => {
         if (!active) return
-        const file = new File([blob], 'TrainRadar-' + passport.year + '-Rail-Passport.png', {
+        const file = new File([blob], 'RailNova-' + passport.year + '-Rail-Passport.png', {
           type: 'image/png',
         })
         url = URL.createObjectURL(file)

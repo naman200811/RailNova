@@ -56,7 +56,7 @@ export function useAppearance() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
     document
       .querySelector('meta[name=theme-color]')
-      ?.setAttribute('content', dark ? '#050814' : '#eef2ff')
+      ?.setAttribute('content', dark ? '#080a0e' : '#f4f0e6')
   }, [dark])
   useEffect(() => {
     const mode = matchMedia('(prefers-color-scheme: dark)')

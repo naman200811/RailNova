@@ -15,7 +15,7 @@ export function SharePanel() {
   const [href] = useState(() => (home ? a.mapLink.href : a.shareLink.href))
   const title =
     (scene?.title ?? (station ? name(station) : t ? t.num + ' · ' + t.name : 'India by rail')) +
-    ' · TrainRadar'
+    ' · RailNova'
   const dark = a.dark
   const poster = useRef<HTMLDivElement>(null)
   const [card, setCard] = useState<{ file: File; url: string }>()
@@ -41,7 +41,7 @@ export function SharePanel() {
     setFailed(false)
     const url = new URL(href)
     // Cards are portable even when exported from a local or preview site.
-    const publicLink = 'https://trainradar.co.in/' + url.search
+    const publicLink = 'https://rail-nova.vercel.app/' + url.search
     import('./postcard')
       .then(({ postcard, ridePrint }) => {
         if (!active) return
@@ -53,7 +53,7 @@ export function SharePanel() {
         if (!active || !blob) return
         const file = new File(
           [blob],
-          'TrainRadar-' +
+          'RailNova-' +
             (scene?.slug ?? station ?? t?.num ?? 'India') +
             (print ? '-view' : '') +
             '.png',

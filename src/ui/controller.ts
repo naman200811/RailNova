@@ -86,7 +86,7 @@ export type Popup =
   | 'locations'
   | 'shortcuts'
 type Entry = { page: Page; pose?: Pose; snap: Snap; scroll: number }
-export const brand = 'TrainRadar'
+export const brand = 'RailNova'
 const initialPage = (): Page => ({ kind: 'explore' })
 export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
   const tracks = phase === 'ready'

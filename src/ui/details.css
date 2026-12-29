@@ -28,7 +28,33 @@
   font-size: 12.5px;
 }
 .journey {
+  position: relative;
   margin: 15px 0;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: 1px dashed var(--border);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.journey::before,
+.journey::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  transform: translateY(-50%);
+}
+.journey::before {
+  left: -6px;
+}
+.journey::after {
+  right: -6px;
 }
 .trip-ends,
 .trip-sub {
@@ -103,21 +129,30 @@
   display: grid;
   grid-template-columns: minmax(80px, 1.2fr) minmax(118px, 2.25fr) minmax(60px, 1fr);
   align-items: center;
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--subtle) 88%, transparent),
-    color-mix(in srgb, var(--blue) 6%, transparent)
-  );
-  border: 1px solid var(--stroke);
-  padding: 13px 6px;
-  border-radius: 18px;
-  min-height: 78px;
-  margin: 0 0 12px;
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  background: linear-gradient(180deg, #161412 0%, #0d0e12 100%);
+  color: #f3efe6;
+  border: 1px solid rgba(245, 196, 81, 0.34);
+  padding: 14px 6px;
+  border-radius: 16px;
+  min-height: 82px;
+  margin: 0 0 14px;
+  font-variant-numeric: tabular-nums;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 6px 20px rgba(0, 0, 0, 0.06);
+    0 10px 24px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 235, 180, 0.16),
+    inset 0 -10px 20px rgba(0, 0, 0, 0.35);
+}
+.dashboard-stats small,
+.dashboard-stats .next-stop span {
+  color: #b5aa98;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 9.5px;
+}
+.dashboard-stats .speed b,
+.dashboard-stats .arrival b {
+  color: #f5c451;
+  text-shadow: 0 0 12px rgba(245, 196, 81, 0.42);
 }
 .dashboard-stats button {
   display: flex;
@@ -153,7 +188,7 @@
 }
 .dashboard-stats .next-stop {
   flex-direction: column;
-  border-inline: 1px solid var(--border);
+  border-inline: 1px dashed rgba(245, 196, 81, 0.32);
   padding: 0 5px;
   gap: 2px;
 }
