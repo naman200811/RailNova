@@ -18,7 +18,7 @@ Find it on a map of India, follow its route, or take a window seat in 3D.</p>
 | --- | --- |
 | ![Train 22691 on the map with its stops, reported delay and speed profile](docs/screenshots/rajdhani.png) | ![Side view of a Vande Bharat crossing the Chenab Rail Bridge at night](docs/screenshots/chenab.png) |
 
-Customized by **[naman200811](https://github.com/naman200811)**, based on the original open-source TrainRadar project by **[Sarthak Aggarwal](https://x.com/_sarthak4)**. [Screenshot credits and reuse terms](NOTICE.md).
+
 
 ## Try it
 
