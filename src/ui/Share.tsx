@@ -41,7 +41,7 @@ export function SharePanel() {
     setFailed(false)
     const url = new URL(href)
     // Cards are portable even when exported from a local or preview site.
-    const publicLink = 'https://rail-nova.vercel.app/' + url.search
+    const publicLink = 'https://rail-nova-naman.vercel.app/' + url.search
     import('./postcard')
       .then(({ postcard, ridePrint }) => {
         if (!active) return

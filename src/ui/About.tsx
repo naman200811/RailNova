@@ -139,7 +139,7 @@ export function About() {
         browser. Your annual ticket shows totals. You can choose to include the station codes for
         your longest ride. A shared puzzle ticket includes the date, result and number of hints.
         Nearby matching runs on your device. Map providers receive tile requests for the area you
-        view. On rail-nova.vercel.app, Cloudflare Web Analytics measures visits and page performance.
+        view. On rail-nova-naman.vercel.app, Cloudflare Web Analytics measures visits and page performance.
         Checks send the selected train, date or station codes to the report provider.
       </p>
       {!a.small && (

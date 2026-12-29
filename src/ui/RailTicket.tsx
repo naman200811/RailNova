@@ -7,7 +7,7 @@ import { Period } from './Passport'
 import { useApp } from './controller'
 
 type Figures = NonNullable<CardInfo['passport']>
-const href = 'https://rail-nova.vercel.app/?passport=1'
+const href = 'https://rail-nova-naman.vercel.app/?passport=1'
 
 function TicketImage({ passport, dark }: { passport: Figures; dark: boolean }) {
   const [card, setCard] = useState<{ file: File; url: string }>()
